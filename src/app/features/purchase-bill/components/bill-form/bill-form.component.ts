@@ -82,6 +82,7 @@ export class BillFormComponent {
       next: (locations) => {
         this.locations.set(locations);
         this.isLoadingLocations.set(false);
+        // console.log('Locations loaded:', locations);
       },
       error: () => {
         this.isLoadingLocations.set(false);
@@ -181,12 +182,12 @@ export class BillFormComponent {
 
     const formValue = this.billForm.value;
     const selectedLocation = this.locations().find(
-      l => l.Location_Code === formValue.batch
+      l => l.location_Code === formValue.batch
     );
 
     const item: PurchaseBillItem = {
       item: formValue.item,
-      batch: selectedLocation?.Location_Name || formValue.batch,
+      batch: selectedLocation?.location_Name || formValue.batch,
       batchCode: formValue.batch,
       standardCost: formValue.standardCost,
       standardPrice: formValue.standardPrice,

@@ -52,8 +52,8 @@
         <option value="" disabled>
           {{ isLoadingLocations() ? 'Loading locations...' : 'Select a batch' }}
         </option>
-        @for (loc of locations(); track loc.Location_Code) {
-          <option [value]="loc.Location_Code">{{ loc.Location_Name }}</option>
+        @for (loc of locations(); track loc.location_Code) {
+          <option [value]="loc.location_Code">{{ loc.location_Name }}</option>
         }
       </select>
       <span class="select-arrow">

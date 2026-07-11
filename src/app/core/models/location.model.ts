@@ -3,6 +3,6 @@
  * Fields use PascalCase to match the .NET API response.
  */
 export interface LocationDetail {
-  Location_Code: string;
-  Location_Name: string;
+  location_Code: string;
+  location_Name: string;
 }
