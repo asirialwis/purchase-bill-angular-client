@@ -1,0 +1,170 @@
+<form [formGroup]="billForm" (ngSubmit)="onAdd()" class="bill-form" novalidate>
+
+  <!-- Item Autocomplete -->
+  <div class="form-field">
+    <label class="form-label" for="bill-item">
+      Item <span class="required">*</span>
+    </label>
+    <div class="autocomplete-wrapper">
+      <input
+        id="bill-item"
+        type="text"
+        formControlName="item"
+        placeholder="Search for an item..."
+        class="form-input"
+        [class.has-error]="hasError('item')"
+        (input)="onItemInput($event)"
+        (focus)="onItemFocus()"
+        (blur)="onItemBlur()"
+        autocomplete="off"
+      />
+      @if (showAutocomplete() && filteredItems().length > 0) {
+        <ul class="autocomplete-dropdown">
+          @for (fruit of filteredItems(); track fruit) {
+            <li
+              class="autocomplete-option"
+              (mousedown)="selectItem(fruit)"
+            >
+              <span class="option-icon">🍎</span>
+              {{ fruit }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    @if (hasError('item')) {
+      <span class="form-error">{{ getError('item') }}</span>
+    }
+  </div>
+
+  <!-- Batch Dropdown -->
+  <div class="form-field">
+    <label class="form-label" for="bill-batch">
+      Batch <span class="required">*</span>
+    </label>
+    <div class="select-wrapper">
+      <select
+        id="bill-batch"
+        formControlName="batch"
+        class="form-input form-select"
+        [class.has-error]="hasError('batch')"
+      >
+        <option value="" disabled>
+          {{ isLoadingLocations() ? 'Loading locations...' : 'Select a batch' }}
+        </option>
+        @for (loc of locations(); track loc.Location_Code) {
+          <option [value]="loc.Location_Code">{{ loc.Location_Name }}</option>
+        }
+      </select>
+      <span class="select-arrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </span>
+    </div>
+    @if (hasError('batch')) {
+      <span class="form-error">{{ getError('batch') }}</span>
+    }
+  </div>
+
+  <!-- Cost & Price Row -->
+  <div class="form-row">
+    <div class="form-field">
+      <label class="form-label" for="bill-cost">
+        Standard Cost <span class="required">*</span>
+      </label>
+      <input
+        id="bill-cost"
+        type="number"
+        formControlName="standardCost"
+        placeholder="0.00"
+        class="form-input"
+        [class.has-error]="hasError('standardCost')"
+        step="0.01"
+      />
+      @if (hasError('standardCost')) {
+        <span class="form-error">{{ getError('standardCost') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="bill-price">
+        Standard Price <span class="required">*</span>
+      </label>
+      <input
+        id="bill-price"
+        type="number"
+        formControlName="standardPrice"
+        placeholder="0.00"
+        class="form-input"
+        [class.has-error]="hasError('standardPrice')"
+        step="0.01"
+      />
+      @if (hasError('standardPrice')) {
+        <span class="form-error">{{ getError('standardPrice') }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- Quantity & Discount Row -->
+  <div class="form-row">
+    <div class="form-field">
+      <label class="form-label" for="bill-qty">
+        Quantity <span class="required">*</span>
+      </label>
+      <input
+        id="bill-qty"
+        type="number"
+        formControlName="quantity"
+        placeholder="0"
+        class="form-input"
+        [class.has-error]="hasError('quantity')"
+        min="1"
+        step="1"
+      />
+      @if (hasError('quantity')) {
+        <span class="form-error">{{ getError('quantity') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="bill-discount">
+        Discount (%) <span class="required">*</span>
+      </label>
+      <input
+        id="bill-discount"
+        type="number"
+        formControlName="discountPercent"
+        placeholder="0"
+        class="form-input"
+        [class.has-error]="hasError('discountPercent')"
+        min="0"
+        max="100"
+        step="0.1"
+      />
+      @if (hasError('discountPercent')) {
+        <span class="form-error">{{ getError('discountPercent') }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- Computed Totals -->
+  <div class="totals-row">
+    <div class="total-card">
+      <span class="total-label">Total Cost</span>
+      <span class="total-value cost">{{ totalCost() | number:'1.2-2' }}</span>
+    </div>
+    <div class="total-card">
+      <span class="total-label">Total Selling</span>
+      <span class="total-value selling">{{ totalSelling() | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <!-- Add Button -->
+  <button type="submit" class="btn-add" id="add-item-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    <span>Add Item</span>
+  </button>
+</form>

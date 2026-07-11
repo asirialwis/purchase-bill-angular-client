@@ -1,0 +1,54 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+}
+
+.summary-card {
+  @include glass-card(0.5);
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-5;
+}
+
+.summary-icon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-lg;
+  flex-shrink: 0;
+
+  &.items-icon {
+    background: rgba($color-primary, 0.12);
+    color: $color-primary-light;
+  }
+
+  &.qty-icon {
+    background: rgba($color-accent, 0.12);
+    color: $color-accent;
+  }
+}
+
+.summary-info {
+  @include flex-column;
+  gap: 2px;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}

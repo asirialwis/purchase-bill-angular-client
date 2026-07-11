@@ -1,0 +1,271 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// ============================================================
+// Login Page Styles
+// ============================================================
+
+.login-page {
+  @include flex-center;
+  min-height: 100vh;
+  padding: $space-4;
+  position: relative;
+  overflow: hidden;
+}
+
+// --- Background Decorative Orbs ---
+.bg-decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: float 20s ease-in-out infinite;
+
+  &-1 {
+    width: 500px;
+    height: 500px;
+    background: $color-primary;
+    top: -10%;
+    right: -10%;
+    animation-delay: 0s;
+  }
+
+  &-2 {
+    width: 400px;
+    height: 400px;
+    background: $color-accent;
+    bottom: -10%;
+    left: -10%;
+    animation-delay: -7s;
+  }
+
+  &-3 {
+    width: 300px;
+    height: 300px;
+    background: #8b5cf6; // Purple accent
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -30px) scale(1.05); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(20px, 10px) scale(1.02); }
+}
+
+// --- Login Card ---
+.login-card {
+  @include glass-card(0.6);
+  @include flex-column;
+  width: 100%;
+  max-width: 440px;
+  padding: $space-10;
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: $bp-sm) {
+    padding: $space-6;
+    border-radius: $radius-lg;
+  }
+}
+
+// --- Header ---
+.login-header {
+  text-align: center;
+  margin-bottom: $space-8;
+}
+
+.logo-container {
+  @include flex-center;
+  margin-bottom: $space-5;
+}
+
+.logo-icon {
+  @include flex-center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-xl;
+  background: $gradient-primary;
+  color: white;
+  box-shadow: $shadow-glow;
+}
+
+.login-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $color-text-primary;
+  margin-bottom: $space-2;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 0.9375rem;
+  color: $color-text-secondary;
+}
+
+// --- Error Alert ---
+.error-alert {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  background: rgba($color-error, 0.1);
+  border: 1px solid rgba($color-error, 0.25);
+  border-radius: $radius-md;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: $space-6;
+
+  .error-alert-icon {
+    @include flex-center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $color-error;
+    color: white;
+    font-size: 0.625rem;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+}
+
+// --- Form ---
+.login-form {
+  @include flex-column;
+  gap: $space-5;
+}
+
+// --- Password Field Custom Styles ---
+.field-group {
+  @include flex-column;
+  gap: $space-2;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  letter-spacing: 0.01em;
+
+  .required-mark {
+    color: $color-error;
+    margin-left: 2px;
+  }
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.field-input {
+  @include input-base;
+  padding-right: $space-12; // Space for the eye icon
+}
+
+.password-toggle {
+  position: absolute;
+  right: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  transition: color $transition-fast, background $transition-fast;
+
+  &:hover {
+    color: $color-text-secondary;
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.field-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: $color-error;
+  font-weight: 500;
+
+  &::before {
+    content: '• ';
+    font-size: 0.625rem;
+  }
+}
+
+// --- Login Button ---
+.btn-login {
+  @include btn-primary;
+  width: 100%;
+  padding: $space-4;
+  margin-top: $space-2;
+  font-size: 1rem;
+}
+
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// --- Footer ---
+.login-footer {
+  text-align: center;
+  margin-top: $space-8;
+  padding-top: $space-5;
+  border-top: 1px solid rgba($color-border, 0.5);
+
+  p {
+    font-size: 0.8125rem;
+    color: $color-text-muted;
+    font-weight: 500;
+  }
+}
+
+// --- Animation ---
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,176 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// ============================================================
+// Bill Form Styles
+// ============================================================
+
+.bill-form {
+  @include flex-column;
+  gap: $space-5;
+}
+
+// --- Form Field ---
+.form-field {
+  @include flex-column;
+  gap: $space-2;
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  letter-spacing: 0.01em;
+
+  .required {
+    color: $color-error;
+    margin-left: 2px;
+  }
+}
+
+.form-input {
+  @include input-base;
+}
+
+.form-error {
+  font-size: 0.75rem;
+  color: $color-error;
+  font-weight: 500;
+
+  &::before {
+    content: '• ';
+    font-size: 0.625rem;
+  }
+}
+
+// --- Form Row (two fields side by side) ---
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- Autocomplete ---
+.autocomplete-wrapper {
+  position: relative;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  z-index: $z-dropdown;
+  max-height: 200px;
+  overflow-y: auto;
+  @include custom-scrollbar;
+  animation: fadeInDown 0.2s ease forwards;
+}
+
+.autocomplete-option {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: $color-text-primary;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: rgba($color-primary, 0.08);
+  }
+
+  .option-icon {
+    font-size: 0.875rem;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// --- Select Dropdown ---
+.select-wrapper {
+  position: relative;
+}
+
+.form-select {
+  appearance: none;
+  padding-right: $space-10;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+.select-arrow {
+  position: absolute;
+  right: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-muted;
+  pointer-events: none;
+}
+
+// --- Computed Totals ---
+.totals-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+}
+
+.total-card {
+  @include flex-column;
+  gap: $space-1;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: rgba($color-bg-primary, 0.5);
+  border: 1px solid rgba($color-border, 0.5);
+}
+
+.total-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.total-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &.cost {
+    color: $color-accent;
+  }
+
+  &.selling {
+    color: $color-success;
+  }
+}
+
+// --- Add Button ---
+.btn-add {
+  @include btn-primary;
+  width: 100%;
+  padding: $space-3 $space-6;
+  margin-top: $space-2;
+}

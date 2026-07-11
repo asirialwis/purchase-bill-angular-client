@@ -1,0 +1,172 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// ============================================================
+// Purchase Bill Page Styles
+// ============================================================
+
+.purchase-bill-page {
+  min-height: 100vh;
+  @include flex-column;
+}
+
+// --- Header ---
+.page-header {
+  background: rgba($color-bg-secondary, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+}
+
+.header-content {
+  @include flex-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $space-4 $space-6;
+  width: 100%;
+
+  @media (max-width: $bp-sm) {
+    padding: $space-3 $space-4;
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.header-logo {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: $gradient-primary;
+  color: white;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $color-text-primary;
+  letter-spacing: -0.01em;
+}
+
+.header-subtitle {
+  font-size: 0.8125rem;
+  color: $color-text-muted;
+  margin-top: 1px;
+}
+
+.btn-logout {
+  @include flex-center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border-radius: $radius-md;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all $transition-fast;
+  border: 1px solid transparent;
+
+  &:hover {
+    color: $color-error;
+    background: rgba($color-error, 0.08);
+    border-color: rgba($color-error, 0.2);
+  }
+}
+
+// --- Main Content ---
+.page-content {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-6;
+
+  @media (max-width: $bp-sm) {
+    padding: $space-4;
+  }
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: $space-6;
+  align-items: start;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- Section Cards ---
+.section-card {
+  @include glass-card(0.5);
+  padding: $space-6;
+
+  @media (max-width: $bp-sm) {
+    padding: $space-4;
+    border-radius: $radius-lg;
+  }
+}
+
+.section-header {
+  @include flex-between;
+  margin-bottom: $space-6;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid rgba($color-border, 0.5);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $color-text-primary;
+
+  svg {
+    color: $color-primary-light;
+  }
+}
+
+.item-count-badge {
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  background: rgba($color-primary, 0.12);
+  color: $color-primary-light;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+// --- Form Section ---
+.form-section {
+  @include flex-column;
+  gap: $space-6;
+}
+
+// --- Table Section ---
+.table-section {
+  min-width: 0; // Prevent grid blowout
+}
+
+// --- Animation ---
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

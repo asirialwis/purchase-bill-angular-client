@@ -1,0 +1,103 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  @include custom-scrollbar;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  thead {
+    tr {
+      background: rgba($color-primary, 0.08);
+      border-bottom: 1px solid $color-border;
+    }
+
+    th {
+      padding: $space-3 $space-4;
+      font-weight: 600;
+      color: $color-text-secondary;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid rgba($color-border, 0.5);
+      transition: background $transition-fast;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover:not(.empty-row) {
+        background: rgba($color-primary, 0.04);
+      }
+    }
+
+    td {
+      padding: $space-3 $space-4;
+      color: $color-text-primary;
+      white-space: nowrap;
+    }
+  }
+}
+
+.row-number {
+  width: 50px;
+  text-align: center !important;
+  color: $color-text-muted !important;
+  font-size: 0.75rem;
+}
+
+.empty-row {
+  &:hover {
+    background: transparent !important;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-12 $space-4;
+  color: $color-text-muted;
+
+  .empty-icon {
+    font-size: 2rem;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+// Staggered animation for rows
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.3s ease forwards;
+}

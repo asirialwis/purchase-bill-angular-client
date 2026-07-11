@@ -1,0 +1,38 @@
+// ============================================================
+// Global Styles Entry Point
+// ============================================================
+
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/animations';
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// --- Global Body Styles ---
+body {
+  background: $gradient-bg;
+  min-height: 100vh;
+  @include custom-scrollbar;
+}
+
+// --- Selection Styling ---
+::selection {
+  background: rgba($color-primary, 0.3);
+  color: $color-text-primary;
+}
+
+// --- Focus Visible ---
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// --- Global Link Styling ---
+a {
+  color: $color-primary-light;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
