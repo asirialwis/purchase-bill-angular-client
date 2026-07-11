@@ -25,14 +25,21 @@
           </ul>
         }
       </div>
-      @if (hasError('item')) { <span class="form-error">{{ getError('item') }}</span> }
+      @if (hasError('item')) {
+        <span class="form-error">{{ getError('item') }}</span>
+      }
     </div>
 
     <!-- Batch -->
     <div class="form-field batch-field">
       <label class="form-label">Batch <span class="required">*</span></label>
       <div class="select-wrapper">
-        <select id="bill-batch" formControlName="batch" class="form-input form-select" [class.has-error]="hasError('batch')">
+        <select
+          id="bill-batch"
+          formControlName="batch"
+          class="form-input form-select"
+          [class.has-error]="hasError('batch')"
+        >
           <option value="" disabled>{{ isLoadingLocations() ? 'Loading...' : 'Select' }}</option>
           @for (loc of locations(); track loc.location_Code) {
             <option [value]="loc.location_Code">{{ loc.location_Name }}</option>
@@ -40,40 +47,86 @@
         </select>
         <span class="select-arrow">▾</span>
       </div>
-      @if (hasError('batch')) { <span class="form-error">{{ getError('batch') }}</span> }
+      @if (hasError('batch')) {
+        <span class="form-error">{{ getError('batch') }}</span>
+      }
     </div>
 
     <!-- Standard Cost -->
     <div class="form-field">
       <label class="form-label">Standard Cost</label>
-      <input id="bill-cost" type="number" formControlName="standardCost" placeholder="0.00" class="form-input" [class.has-error]="hasError('standardCost')" step="0.01" />
-      @if (hasError('standardCost')) { <span class="form-error">{{ getError('standardCost') }}</span> }
+      <input
+        id="bill-cost"
+        type="number"
+        formControlName="standardCost"
+        placeholder="0.00"
+        class="form-input"
+        [class.has-error]="hasError('standardCost')"
+        step="0.01"
+      />
+      @if (hasError('standardCost')) {
+        <span class="form-error">{{ getError('standardCost') }}</span>
+      }
     </div>
 
     <!-- Standard Price -->
     <div class="form-field">
       <label class="form-label">Standard Price <span class="new-badge">New +</span></label>
-      <input id="bill-price" type="number" formControlName="standardPrice" placeholder="0.00" class="form-input" [class.has-error]="hasError('standardPrice')" step="0.01" />
-      @if (hasError('standardPrice')) { <span class="form-error">{{ getError('standardPrice') }}</span> }
+      <input
+        id="bill-price"
+        type="number"
+        formControlName="standardPrice"
+        placeholder="0.00"
+        class="form-input"
+        [class.has-error]="hasError('standardPrice')"
+        step="0.01"
+      />
+      @if (hasError('standardPrice')) {
+        <span class="form-error">{{ getError('standardPrice') }}</span>
+      }
     </div>
 
     <!-- Margin (readonly) -->
     <div class="form-field">
       <label class="form-label">Margin</label>
-      <input type="text" [value]="margin() | number:'1.2-2'" class="form-input readonly" readonly />
+      <input
+        type="text"
+        [value]="margin() | number: '1.2-2'"
+        class="form-input readonly"
+        readonly
+      />
     </div>
 
     <!-- Qty -->
     <div class="form-field qty-field">
       <label class="form-label">Qty</label>
-      <input id="bill-qty" type="number" formControlName="quantity" placeholder="0" class="form-input" [class.has-error]="hasError('quantity')" min="1" step="1" />
-      @if (hasError('quantity')) { <span class="form-error">{{ getError('quantity') }}</span> }
+      <input
+        id="bill-qty"
+        type="number"
+        formControlName="quantity"
+        placeholder="0"
+        class="form-input"
+        [class.has-error]="hasError('quantity')"
+        min="1"
+        step="1"
+      />
+      @if (hasError('quantity')) {
+        <span class="form-error">{{ getError('quantity') }}</span>
+      }
     </div>
 
     <!-- Free Qty -->
     <div class="form-field qty-field">
       <label class="form-label">Free Qty</label>
-      <input id="bill-freeqty" type="number" formControlName="freeQty" placeholder="0" class="form-input" min="0" step="1" />
+      <input
+        id="bill-freeqty"
+        type="number"
+        formControlName="freeQty"
+        placeholder="0"
+        class="form-input"
+        min="0"
+        step="1"
+      />
     </div>
   </div>
 
@@ -81,18 +134,40 @@
   <div class="form-row row-2">
     <div class="form-field">
       <label class="form-label">Discount</label>
-      <input id="bill-discount" type="number" formControlName="discountPercent" placeholder="0.00" class="form-input" [class.has-error]="hasError('discountPercent')" min="0" max="100" step="0.1" />
-      @if (hasError('discountPercent')) { <span class="form-error">{{ getError('discountPercent') }}</span> }
+      <input
+        id="bill-discount"
+        type="number"
+        formControlName="discountPercent"
+        placeholder="0.00"
+        class="form-input"
+        [class.has-error]="hasError('discountPercent')"
+        min="0"
+        max="100"
+        step="0.1"
+      />
+      @if (hasError('discountPercent')) {
+        <span class="form-error">{{ getError('discountPercent') }}</span>
+      }
     </div>
 
     <div class="form-field">
       <label class="form-label">Total Cost</label>
-      <input type="text" [value]="totalCost() | number:'1.2-2'" class="form-input readonly" readonly />
+      <input
+        type="text"
+        [value]="totalCost() | number: '1.2-2'"
+        class="form-input readonly"
+        readonly
+      />
     </div>
 
     <div class="form-field">
       <label class="form-label">Total Selling</label>
-      <input type="text" [value]="totalSelling() | number:'1.2-2'" class="form-input readonly" readonly />
+      <input
+        type="text"
+        [value]="totalSelling() | number: '1.2-2'"
+        class="form-input readonly"
+        readonly
+      />
     </div>
 
     <div class="form-field add-field">

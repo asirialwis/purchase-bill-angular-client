@@ -18,7 +18,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './bill-form.component.html',
-  styleUrl: './bill-form.component.scss'
+  styleUrl: './bill-form.component.scss',
 })
 export class BillFormComponent {
   private readonly fb = inject(FormBuilder);
@@ -29,9 +29,7 @@ export class BillFormComponent {
   readonly itemAdded = output<PurchaseBillItem>();
 
   /** Available fruit items for autocomplete */
-  readonly availableItems = [
-    'Mango', 'Apple', 'Banana', 'Orange', 'Grapes', 'Kiwi', 'Strawberry'
-  ];
+  readonly availableItems = ['Mango', 'Apple', 'Banana', 'Orange', 'Grapes', 'Kiwi', 'Strawberry'];
 
   /** Filtered items for autocomplete dropdown */
   readonly filteredItems = signal<string[]>([]);
@@ -54,7 +52,7 @@ export class BillFormComponent {
     standardPrice: [null, [Validators.required, Validators.min(0.01)]],
     quantity: [null, [Validators.required, Validators.min(1)]],
     freeQty: [0],
-    discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]]
+    discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
   });
 
   constructor() {
@@ -72,7 +70,7 @@ export class BillFormComponent {
       error: () => {
         this.isLoadingLocations.set(false);
         this.notificationService.showError('Failed to load batch locations.');
-      }
+      },
     });
   }
 
@@ -80,7 +78,7 @@ export class BillFormComponent {
     const value = (event.target as HTMLInputElement).value.toLowerCase();
     if (value.length > 0) {
       this.filteredItems.set(
-        this.availableItems.filter(item => item.toLowerCase().includes(value))
+        this.availableItems.filter((item) => item.toLowerCase().includes(value)),
       );
       this.showAutocomplete.set(this.filteredItems().length > 0);
     } else {
@@ -98,8 +96,8 @@ export class BillFormComponent {
     const value = this.billForm.get('item')?.value?.toLowerCase() || '';
     this.filteredItems.set(
       value.length > 0
-        ? this.availableItems.filter(i => i.toLowerCase().includes(value))
-        : this.availableItems
+        ? this.availableItems.filter((i) => i.toLowerCase().includes(value))
+        : this.availableItems,
     );
     this.showAutocomplete.set(true);
   }
@@ -126,7 +124,7 @@ export class BillFormComponent {
     if (standardCost && quantity) {
       const subtotal = standardCost * quantity;
       const discount = discountPercent || 0;
-      this.totalCost.set(subtotal - (subtotal * discount / 100));
+      this.totalCost.set(subtotal - (subtotal * discount) / 100);
     } else {
       this.totalCost.set(0);
     }
@@ -140,7 +138,7 @@ export class BillFormComponent {
 
   onAdd(): void {
     if (this.billForm.invalid) {
-      Object.values(this.billForm.controls).forEach(c => c.markAsTouched());
+      Object.values(this.billForm.controls).forEach((c) => c.markAsTouched());
       return;
     }
 
@@ -151,9 +149,7 @@ export class BillFormComponent {
     }
 
     const formValue = this.billForm.value;
-    const selectedLocation = this.locations().find(
-      l => l.location_Code === formValue.batch
-    );
+    const selectedLocation = this.locations().find((l) => l.location_Code === formValue.batch);
 
     const item: PurchaseBillItem = {
       item: formValue.item,
@@ -166,7 +162,7 @@ export class BillFormComponent {
       freeQty: formValue.freeQty || 0,
       discountPercent: formValue.discountPercent || 0,
       totalCost: this.totalCost(),
-      totalSelling: this.totalSelling()
+      totalSelling: this.totalSelling(),
     };
 
     this.itemAdded.emit(item);
