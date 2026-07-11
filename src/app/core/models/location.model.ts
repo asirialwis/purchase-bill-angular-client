@@ -1,6 +1,6 @@
 /**
  * Location detail model matching the backend LocationDetail entity.
- * Fields use PascalCase to match the .NET API response.
+ * Fields use the exact casing from the .NET API response.
  */
 export interface LocationDetail {
   location_Code: string;

@@ -7,12 +7,12 @@ import { BillTableComponent } from './components/bill-table/bill-table.component
 import { BillSummaryComponent } from './components/bill-summary/bill-summary.component';
 
 /**
- * PurchaseBillComponent — Container component for the Purchase Bill feature.
+ * PurchaseBillComponent — Container component matching the PDF design.
  *
- * Manages the state of added items and passes data down to
- * child components via inputs. Follows smart/dumb component pattern:
- * - This component (smart) manages state
- * - Child components (dumb) receive data via inputs and emit events
+ * Layout:
+ * - Blue header bar with "Purchase Bill"
+ * - Tab navigation (Header, Details, Notes, Documents)
+ * - Main content: form + table on the left, summary sidebar on the right
  */
 @Component({
   selector: 'app-purchase-bill',
@@ -32,35 +32,67 @@ export class PurchaseBillComponent {
   /** Signal holding all added bill items */
   readonly billItems = signal<PurchaseBillItem[]>([]);
 
-  /** Computed summary derived from bill items */
+  /** Active tab in the top navigation */
+  readonly activeTab = signal<string>('Details');
+  readonly tabs = ['Header', 'Details', 'Notes', 'Documents'];
+
+  /** Active sub-tab */
+  readonly activeSubTab = signal<string>('Items');
+  readonly subTabs = ['Items', 'Accounts', 'Taxes'];
+
+  /** Computed full summary derived from bill items */
   readonly summary = computed<BillSummary>(() => {
     const items = this.billItems();
+    const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
+    const grossTotal = items.reduce((sum, item) => sum + item.totalSelling, 0);
+    const itemDiscount = items.reduce((sum, item) => {
+      const subtotal = item.standardCost * item.quantity;
+      return sum + (subtotal * item.discountPercent / 100);
+    }, 0);
+    const totalCostSum = items.reduce((sum, item) => sum + item.totalCost, 0);
+    const totalBeforeTax = totalCostSum;
+
     return {
-      totalItems: items.length,
-      totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0)
+      itemSummary: {
+        totalItems: items.length,
+        totalQty
+      },
+      financialSummary: {
+        grossTotal,
+        itemDiscount,
+        overallDiscount: 0,
+        totalDiscounts: itemDiscount,
+        totalBeforeTax
+      },
+      taxSummary: {
+        totalTax: 0,
+        suspendedTax: 0
+      },
+      netTotal: totalBeforeTax
     };
   });
 
-  /**
-   * Handle item added from the bill form.
-   * Appends the new item to the items list.
-   */
+  /** Handle item added from the bill form */
   onItemAdded(item: PurchaseBillItem): void {
     this.billItems.update(current => [...current, item]);
   }
 
-  /**
-   * Handle item removal from the table.
-   */
+  /** Handle item removal from the table */
   onItemRemoved(index: number): void {
-    this.billItems.update(current =>
-      current.filter((_, i) => i !== index)
-    );
+    this.billItems.update(current => current.filter((_, i) => i !== index));
   }
 
-  /**
-   * Logout handler.
-   */
+  /** Set active tab */
+  setTab(tab: string): void {
+    this.activeTab.set(tab);
+  }
+
+  /** Set active sub-tab */
+  setSubTab(tab: string): void {
+    this.activeSubTab.set(tab);
+  }
+
+  /** Logout handler */
   onLogout(): void {
     this.authService.logout();
   }

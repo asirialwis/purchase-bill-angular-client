@@ -7,16 +7,47 @@ export interface PurchaseBillItem {
   batchCode: string;
   standardCost: number;
   standardPrice: number;
+  margin: number;
   quantity: number;
+  freeQty: number;
   discountPercent: number;
   totalCost: number;
   totalSelling: number;
 }
 
 /**
- * Summary statistics for the purchase bill.
+ * Item summary section of the bill.
+ */
+export interface ItemSummary {
+  totalItems: number;
+  totalQty: number;
+}
+
+/**
+ * Financial summary section of the bill.
+ */
+export interface FinancialSummary {
+  grossTotal: number;
+  itemDiscount: number;
+  overallDiscount: number;
+  totalDiscounts: number;
+  totalBeforeTax: number;
+}
+
+/**
+ * Tax summary section of the bill.
+ */
+export interface TaxSummary {
+  totalTax: number;
+  suspendedTax: number;
+}
+
+/**
+ * Complete bill summary combining all sections.
  */
 export interface BillSummary {
-  totalItems: number;
-  totalQuantity: number;
+  itemSummary: ItemSummary;
+  financialSummary: FinancialSummary;
+  taxSummary: TaxSummary;
+  netTotal: number;
 }

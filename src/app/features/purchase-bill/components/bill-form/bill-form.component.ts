@@ -6,16 +6,12 @@ import { LocationDetail } from '../../../../core/models/location.model';
 import { PurchaseBillItem } from '../../../../core/models/purchase-bill.model';
 import { NotificationService } from '../../../../core/services/notification.service';
 
-
 /**
- * BillFormComponent — Purchase bill item entry form.
+ * BillFormComponent — Purchase bill item entry form matching the PDF design.
  *
- * Features:
- * - Item autocomplete from predefined fruit list
- * - Batch dropdown populated from LocationService
- * - Real-time calculation of Total Cost and Total Selling
- * - Form validation
- * - Emits itemAdded event on successful submission
+ * Layout: All fields in horizontal rows like the original design.
+ * Row 1: Item*, Batch, Standard Cost, Standard Price (New+), Margin, Qty, Free Qty
+ * Row 2: Discount, Total Cost, Total Selling, Add+ button
  */
 @Component({
   selector: 'app-bill-form',
@@ -39,50 +35,39 @@ export class BillFormComponent {
 
   /** Filtered items for autocomplete dropdown */
   readonly filteredItems = signal<string[]>([]);
-
-  /** Whether autocomplete dropdown is visible */
   readonly showAutocomplete = signal(false);
 
   /** Locations loaded from the backend */
   readonly locations = signal<LocationDetail[]>([]);
-
-  /** Loading state for locations */
   readonly isLoadingLocations = signal(true);
 
   /** Computed totals */
   readonly totalCost = signal<number>(0);
   readonly totalSelling = signal<number>(0);
+  readonly margin = signal<number>(0);
 
-  /** Bill form with all fields */
+  /** Bill form */
   readonly billForm: FormGroup = this.fb.group({
     item: ['', [Validators.required]],
     batch: ['', [Validators.required]],
     standardCost: [null, [Validators.required, Validators.min(0.01)]],
     standardPrice: [null, [Validators.required, Validators.min(0.01)]],
     quantity: [null, [Validators.required, Validators.min(1)]],
+    freeQty: [0],
     discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]]
   });
 
   constructor() {
-    // Load locations on init
     this.loadLocations();
-
-    // Subscribe to value changes for real-time calculations
-    this.billForm.valueChanges.subscribe(() => {
-      this.calculateTotals();
-    });
+    this.billForm.valueChanges.subscribe(() => this.calculateTotals());
   }
 
-  /**
-   * Load locations from the backend for the Batch dropdown.
-   */
   private loadLocations(): void {
     this.isLoadingLocations.set(true);
     this.locationService.getLocations().subscribe({
       next: (locations) => {
         this.locations.set(locations);
         this.isLoadingLocations.set(false);
-        // console.log('Locations loaded:', locations);
       },
       error: () => {
         this.isLoadingLocations.set(false);
@@ -91,16 +76,11 @@ export class BillFormComponent {
     });
   }
 
-  /**
-   * Filter items based on user input for autocomplete.
-   */
   onItemInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value.toLowerCase();
     if (value.length > 0) {
       this.filteredItems.set(
-        this.availableItems.filter(item =>
-          item.toLowerCase().includes(value)
-        )
+        this.availableItems.filter(item => item.toLowerCase().includes(value))
       );
       this.showAutocomplete.set(this.filteredItems().length > 0);
     } else {
@@ -109,44 +89,39 @@ export class BillFormComponent {
     }
   }
 
-  /**
-   * Handle item selection from autocomplete dropdown.
-   */
   selectItem(item: string): void {
     this.billForm.patchValue({ item });
     this.showAutocomplete.set(false);
   }
 
-  /**
-   * Show all items on focus.
-   */
   onItemFocus(): void {
     const value = this.billForm.get('item')?.value?.toLowerCase() || '';
-    if (value.length > 0) {
-      this.filteredItems.set(
-        this.availableItems.filter(i => i.toLowerCase().includes(value))
-      );
-    } else {
-      this.filteredItems.set(this.availableItems);
-    }
+    this.filteredItems.set(
+      value.length > 0
+        ? this.availableItems.filter(i => i.toLowerCase().includes(value))
+        : this.availableItems
+    );
     this.showAutocomplete.set(true);
   }
 
-  /**
-   * Hide autocomplete on blur (with delay for click events).
-   */
   onItemBlur(): void {
     setTimeout(() => this.showAutocomplete.set(false), 200);
   }
 
   /**
-   * Calculate Total Cost and Total Selling based on form values.
-   *
-   * Total Cost = (Standard Cost × Quantity) - (Standard Cost × Quantity × Discount/100)
+   * Calculate totals:
+   * Total Cost = (Standard Cost × Quantity) × (1 - Discount/100)
    * Total Selling = Standard Price × Quantity
+   * Margin = Standard Price - Standard Cost
    */
   private calculateTotals(): void {
     const { standardCost, standardPrice, quantity, discountPercent } = this.billForm.value;
+
+    if (standardCost && standardPrice) {
+      this.margin.set(standardPrice - standardCost);
+    } else {
+      this.margin.set(0);
+    }
 
     if (standardCost && quantity) {
       const subtotal = standardCost * quantity;
@@ -163,17 +138,12 @@ export class BillFormComponent {
     }
   }
 
-  /**
-   * Handle form submission.
-   * Validates, emits the item, and resets the form.
-   */
   onAdd(): void {
     if (this.billForm.invalid) {
       Object.values(this.billForm.controls).forEach(c => c.markAsTouched());
       return;
     }
 
-    // Validate that the item is from the predefined list
     const itemValue = this.billForm.get('item')?.value;
     if (!this.availableItems.includes(itemValue)) {
       this.notificationService.showWarning('Please select a valid item from the list.');
@@ -191,7 +161,9 @@ export class BillFormComponent {
       batchCode: formValue.batch,
       standardCost: formValue.standardCost,
       standardPrice: formValue.standardPrice,
+      margin: this.margin(),
       quantity: formValue.quantity,
+      freeQty: formValue.freeQty || 0,
       discountPercent: formValue.discountPercent || 0,
       totalCost: this.totalCost(),
       totalSelling: this.totalSelling()
@@ -199,33 +171,23 @@ export class BillFormComponent {
 
     this.itemAdded.emit(item);
     this.notificationService.showSuccess(`${item.item} added successfully!`);
-
-    // Reset form but keep batch selection
-    this.billForm.reset({ discountPercent: 0 });
+    this.billForm.reset({ discountPercent: 0, freeQty: 0 });
     this.totalCost.set(0);
     this.totalSelling.set(0);
+    this.margin.set(0);
   }
 
-  /**
-   * Helper to check if a control has an error and is touched.
-   */
   hasError(controlName: string): boolean {
     const control = this.billForm.get(controlName);
     return !!control && control.invalid && control.touched;
   }
 
-  /**
-   * Get error message for a form control.
-   */
   getError(controlName: string): string {
     const control = this.billForm.get(controlName);
     if (!control || !control.errors) return '';
-
-    if (control.errors['required']) return 'This field is required';
-    if (control.errors['min']) return `Minimum value is ${control.errors['min'].min}`;
-    if (control.errors['max']) return `Maximum value is ${control.errors['max'].max}`;
-    if (control.errors['email']) return 'Invalid email format';
-
-    return 'Invalid value';
+    if (control.errors['required']) return 'Required';
+    if (control.errors['min']) return `Min: ${control.errors['min'].min}`;
+    if (control.errors['max']) return `Max: ${control.errors['max'].max}`;
+    return 'Invalid';
   }
 }

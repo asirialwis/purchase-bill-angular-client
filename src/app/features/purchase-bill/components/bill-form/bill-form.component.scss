@@ -1,57 +1,92 @@
 @use 'styles/variables' as *;
 @use 'styles/mixins' as *;
 
-// ============================================================
-// Bill Form Styles
-// ============================================================
-
 .bill-form {
   @include flex-column;
-  gap: $space-5;
+  gap: $space-4;
+  margin-bottom: $space-5;
 }
 
-// --- Form Field ---
+// --- Form Row (inline fields) ---
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: flex-start;
+}
+
+.row-2 {
+  align-items: flex-end;
+}
+
 .form-field {
   @include flex-column;
-  gap: $space-2;
+  gap: 2px;
+  min-width: 100px;
+  flex: 1;
+
+  &.item-field {
+    flex: 1.8;
+    min-width: 140px;
+    position: relative;
+  }
+
+  &.batch-field {
+    flex: 1.5;
+    min-width: 140px;
+  }
+
+  &.qty-field {
+    flex: 0.7;
+    min-width: 70px;
+  }
+
+  &.add-field {
+    flex: 0 0 auto;
+  }
 }
 
 .form-label {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: $color-text-secondary;
-  letter-spacing: 0.01em;
+  white-space: nowrap;
 
   .required {
     color: $color-error;
-    margin-left: 2px;
   }
+}
+
+.new-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  background: $color-success;
+  color: white;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  border-radius: $radius-sm;
+  margin-left: 4px;
+  vertical-align: middle;
+  text-transform: uppercase;
 }
 
 .form-input {
   @include input-base;
+  padding: $space-2 $space-2;
+  font-size: 0.8125rem;
+
+  &.readonly {
+    background: $color-bg-tertiary;
+    color: $color-text-secondary;
+    cursor: default;
+    border-color: $color-border;
+  }
 }
 
 .form-error {
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   color: $color-error;
   font-weight: 500;
-
-  &::before {
-    content: '• ';
-    font-size: 0.625rem;
-  }
-}
-
-// --- Form Row (two fields side by side) ---
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-4;
-
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
-  }
 }
 
 // --- Autocomplete ---
@@ -61,47 +96,29 @@
 
 .autocomplete-dropdown {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 2px);
   left: 0;
   right: 0;
-  background: $color-bg-secondary;
+  background: white;
   border: 1px solid $color-border;
   border-radius: $radius-md;
   box-shadow: $shadow-lg;
   z-index: $z-dropdown;
-  max-height: 200px;
+  max-height: 180px;
   overflow-y: auto;
   @include custom-scrollbar;
-  animation: fadeInDown 0.2s ease forwards;
 }
 
 .autocomplete-option {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-  padding: $space-3 $space-4;
+  padding: $space-2 $space-3;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: $color-text-primary;
   transition: background $transition-fast;
 
   &:hover {
-    background: rgba($color-primary, 0.08);
-  }
-
-  .option-icon {
-    font-size: 0.875rem;
-  }
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    background: $color-primary-50;
+    color: $color-primary;
   }
 }
 
@@ -112,65 +129,42 @@
 
 .form-select {
   appearance: none;
-  padding-right: $space-10;
+  padding-right: $space-8;
   cursor: pointer;
-
-  &:disabled {
-    cursor: wait;
-  }
 }
 
 .select-arrow {
   position: absolute;
-  right: $space-3;
+  right: $space-2;
   top: 50%;
   transform: translateY(-50%);
   color: $color-text-muted;
   pointer-events: none;
-}
-
-// --- Computed Totals ---
-.totals-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-4;
-}
-
-.total-card {
-  @include flex-column;
-  gap: $space-1;
-  padding: $space-4;
-  border-radius: $radius-md;
-  background: rgba($color-bg-primary, 0.5);
-  border: 1px solid rgba($color-border, 0.5);
-}
-
-.total-label {
   font-size: 0.75rem;
-  font-weight: 500;
-  color: $color-text-muted;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.total-value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-
-  &.cost {
-    color: $color-accent;
-  }
-
-  &.selling {
-    color: $color-success;
-  }
 }
 
 // --- Add Button ---
 .btn-add {
-  @include btn-primary;
-  width: 100%;
-  padding: $space-3 $space-6;
-  margin-top: $space-2;
+  @include flex-center;
+  gap: 4px;
+  padding: $space-2 $space-4;
+  background: $color-success;
+  color: white;
+  border-radius: $radius-md;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    filter: brightness(1.1);
+    box-shadow: $shadow-sm;
+  }
+
+  .add-icon {
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
 }

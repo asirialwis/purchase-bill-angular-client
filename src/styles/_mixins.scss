@@ -38,25 +38,23 @@
   flex-direction: column;
 }
 
-// --- Glass Card ---
-@mixin glass-card($opacity: 0.7) {
-  background: rgba(30, 41, 59, $opacity);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+// --- Card ---
+@mixin card {
+  background: $color-bg-card;
   border: 1px solid $color-border;
-  border-radius: $radius-xl;
-  box-shadow: $shadow-lg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
 }
 
 // --- Form Input Base ---
 @mixin input-base {
   width: 100%;
-  padding: $space-3 $space-4;
+  padding: $space-2 $space-3;
   background: $color-bg-primary;
   border: 1px solid $color-border;
   border-radius: $radius-md;
   color: $color-text-primary;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   transition: border-color $transition-base, box-shadow $transition-base;
   outline: none;
 
@@ -66,19 +64,21 @@
 
   &:focus {
     border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    box-shadow: 0 0 0 2px rgba($color-primary, 0.12);
   }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    background: $color-bg-tertiary;
   }
 
-  &.ng-invalid.ng-touched {
+  &.ng-invalid.ng-touched,
+  &.has-error {
     border-color: $color-error;
 
     &:focus {
-      box-shadow: 0 0 0 3px rgba($color-error, 0.15);
+      box-shadow: 0 0 0 2px rgba($color-error, 0.12);
     }
   }
 }
@@ -87,10 +87,10 @@
 @mixin btn-base {
   @include flex-center;
   gap: $space-2;
-  padding: $space-3 $space-6;
+  padding: $space-2 $space-5;
   border-radius: $radius-md;
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   transition: all $transition-base;
   cursor: pointer;
   border: none;
@@ -111,12 +111,12 @@
   color: white;
 
   &:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: $shadow-glow;
+    box-shadow: $shadow-md;
+    filter: brightness(1.05);
   }
 
   &:active:not(:disabled) {
-    transform: translateY(0);
+    filter: brightness(0.95);
   }
 }
 
@@ -139,11 +139,11 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: $color-border;
+    background: $color-border-light;
     border-radius: $radius-full;
 
     &:hover {
-      background: $color-border-light;
+      background: $color-text-muted;
     }
   }
 }

@@ -31,6 +31,7 @@ export class AuthService {
   login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(
       `${environment.apiBaseUrl}/Auth/login`,
+      // `http://localhost:5020/api/Auth/login`,
       credentials
     ).pipe(
       tap(response => {

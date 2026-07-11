@@ -1,54 +1,115 @@
 @use 'styles/variables' as *;
 @use 'styles/mixins' as *;
 
-.summary-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-4;
+.summary-panel {
+  padding: $space-4 $space-5;
+  @include flex-column;
+  height: 100%;
 }
 
-.summary-card {
-  @include glass-card(0.5);
+// --- Summary Header ---
+.summary-header {
   display: flex;
   align-items: center;
-  gap: $space-4;
-  padding: $space-5;
+  gap: $space-2;
+  margin-bottom: $space-5;
+  padding-bottom: $space-3;
+  border-bottom: 2px solid $color-primary;
+
+  .summary-header-icon {
+    color: $color-primary;
+  }
+
+  .summary-header-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
 }
 
-.summary-icon {
+// --- Summary Section ---
+.summary-section {
+  margin-bottom: $space-5;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-3;
+
+  svg {
+    color: $color-text-secondary;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+}
+
+.info-btn {
   @include flex-center;
-  width: 44px;
-  height: 44px;
-  border-radius: $radius-lg;
-  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+  margin-left: auto;
 
-  &.items-icon {
-    background: rgba($color-primary, 0.12);
-    color: $color-primary-light;
+  &:hover {
+    color: $color-primary;
   }
 
-  &.qty-icon {
-    background: rgba($color-accent, 0.12);
-    color: $color-accent;
+  &.small {
+    width: 16px;
+    height: 16px;
+    margin-left: 2px;
   }
 }
 
-.summary-info {
-  @include flex-column;
+// --- Section Row ---
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-1 0;
+}
+
+.row-label {
+  font-size: 0.8125rem;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
   gap: 2px;
 }
 
-.summary-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: $color-text-muted;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.row-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-.summary-value {
-  font-size: 1.5rem;
+// --- Net Total Section ---
+.net-total-section {
+  margin-top: auto;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+}
+
+.net-total-value {
+  font-size: 1.25rem;
   font-weight: 700;
   color: $color-text-primary;
+  text-align: right;
+  margin-top: $space-2;
   font-variant-numeric: tabular-nums;
 }

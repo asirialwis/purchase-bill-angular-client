@@ -1,5 +1,5 @@
 // ============================================================
-// Global Styles Entry Point
+// Global Styles Entry Point — Light Theme
 // ============================================================
 
 @use 'styles/reset';
@@ -10,14 +10,14 @@
 
 // --- Global Body Styles ---
 body {
-  background: $gradient-bg;
+  background: $color-bg-secondary;
   min-height: 100vh;
   @include custom-scrollbar;
 }
 
 // --- Selection Styling ---
 ::selection {
-  background: rgba($color-primary, 0.3);
+  background: rgba($color-primary, 0.15);
   color: $color-text-primary;
 }
 
@@ -29,10 +29,10 @@ body {
 
 // --- Global Link Styling ---
 a {
-  color: $color-primary-light;
+  color: $color-primary;
   transition: color $transition-fast;
 
   &:hover {
-    color: $color-accent;
+    color: $color-primary-dark;
   }
 }
