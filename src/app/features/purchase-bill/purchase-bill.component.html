@@ -63,6 +63,14 @@
           <polyline points="22 4 12 14.01 9 11.01" />
         </svg>
       </button>
+
+      <!-- Username Display -->
+      @if (username()) {
+        <div class="header-user">
+          <span class="username">{{ username() }}</span>
+        </div>
+      }
+
       <button class="header-btn logout" (click)="onLogout()" title="Logout" id="logout-btn">
         <svg
           width="18"

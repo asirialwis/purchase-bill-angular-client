@@ -4,18 +4,12 @@ import { AuthService } from '../services/auth.service';
 
 /**
  * Functional HTTP interceptor 
- * Attaches the Bearer token to outgoing API requests.
+ * Ensures withCredentials is true for API requests so HttpOnly cookies are sent.
  */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const authService = inject(AuthService);
-  const token = authService.getToken();
-
-  
-  if (token && req.url.includes('/api/')) {
+  if (req.url.includes('/api/')) {
     const clonedReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
-      }
+      withCredentials: true
     });
     return next(clonedReq);
   }

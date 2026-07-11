@@ -11,13 +11,17 @@ import { environment } from '../../../environments/environment.development';
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private static readonly TOKEN_KEY = 'auth_token';
+  private static readonly USERNAME_KEY = 'auth_username';
 
   /** Reactive signal for authentication status */
-  private readonly _isAuthenticated = signal<boolean>(this.hasStoredToken());
+  private readonly _isAuthenticated = signal<boolean>(this.hasSession());
+  
+  /** Signal for the currently logged in username */
+  private readonly _username = signal<string | null>(this.getStoredUsername());
 
-  /** Publicly exposed computed signal */
+  /** Publicly exposed computed signals */
   readonly isAuthenticated = computed(() => this._isAuthenticated());
+  readonly username = computed(() => this._username());
 
   constructor(
     private readonly http: HttpClient,
@@ -26,17 +30,22 @@ export class AuthService {
 
   /**
    * Authenticate user against the backend API.
-   * On success, stores the token in sessionStorage.
+   * On success, decodes the JWT to get the user display name and stores it.
    */
   login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(
       `${environment.apiBaseUrl}/Auth/login`,
-      // `http://localhost:5020/api/Auth/login`,
-      credentials
+      credentials,
+      { withCredentials: true } // Required to receive the HttpOnly cookie
     ).pipe(
       tap(response => {
-        this.storeToken(response.token);
+        // Decode JWT payload to get the username
+        const payload = this.decodeJwt(response.token);
+        const displayName = payload.User_Display_Name || payload.sub || 'User';
+        
+        this.storeSession(displayName);
         this._isAuthenticated.set(true);
+        this._username.set(displayName);
       }),
       catchError(error => {
         const message = error.error?.message || 'Login failed. Please check your credentials.';
@@ -46,35 +55,41 @@ export class AuthService {
   }
 
   /**
-   * Log out user — clears token and redirects to login.
+   * Log out user — clears session storage and redirects to login.
    */
   logout(): void {
-    sessionStorage.removeItem(AuthService.TOKEN_KEY);
+    sessionStorage.removeItem(AuthService.USERNAME_KEY);
     this._isAuthenticated.set(false);
+    this._username.set(null);
     this.router.navigate(['/login']);
   }
 
   /**
-   * Retrieve the stored auth token.
+   * Helper to safely decode a JWT token string without external libraries.
    */
-  getToken(): string | null {
-    return sessionStorage.getItem(AuthService.TOKEN_KEY);
+  private decodeJwt(token: string): any {
+    try {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(jsonPayload);
+    } catch (e) {
+      console.error('Failed to decode JWT:', e);
+      return {};
+    }
   }
 
-  /**
-   * Store token securely in sessionStorage.
-   * SessionStorage is chosen over localStorage because:
-   * - Token is cleared when browser tab closes
-   * - Provides session-scoped security
-   */
-  private storeToken(token: string): void {
-    sessionStorage.setItem(AuthService.TOKEN_KEY, token);
+  private storeSession(username: string): void {
+    sessionStorage.setItem(AuthService.USERNAME_KEY, username);
   }
 
-  /**
-   * Check if a token exists in storage.
-   */
-  private hasStoredToken(): boolean {
-    return !!sessionStorage.getItem(AuthService.TOKEN_KEY);
+  private getStoredUsername(): string | null {
+    return sessionStorage.getItem(AuthService.USERNAME_KEY);
+  }
+
+  private hasSession(): boolean {
+    return !!this.getStoredUsername();
   }
 }

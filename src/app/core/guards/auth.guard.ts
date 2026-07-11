@@ -3,7 +3,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 /**
- * Functional route guard (Angular 21 pattern).
+ * Functional route guard 
  * Protects routes that require authentication.
  * Redirects unauthenticated users to the login page.
  */

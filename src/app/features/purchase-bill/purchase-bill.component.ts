@@ -27,7 +27,8 @@ import { BillSummaryComponent } from './components/bill-summary/bill-summary.com
   styleUrl: './purchase-bill.component.scss'
 })
 export class PurchaseBillComponent {
-  private readonly authService = inject(AuthService);
+  readonly authService = inject(AuthService);
+  readonly username = this.authService.username;
 
   /** Signal holding all added bill items */
   readonly billItems = signal<PurchaseBillItem[]>([]);
