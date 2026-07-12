@@ -31,10 +31,7 @@ export interface TableColumn {
           <tr>
             <th class="row-number">#</th>
             @for (col of columns(); track col.key) {
-              <th
-                [style.width]="col.width || 'auto'"
-                [style.text-align]="col.align || 'left'"
-              >
+              <th [style.width]="col.width || 'auto'" [style.text-align]="col.align || 'left'">
                 {{ col.header }}
               </th>
             }
@@ -52,7 +49,7 @@ export interface TableColumn {
             </tr>
           } @else {
             @for (row of data(); track $index; let i = $index) {
-              <tr class="animate-fade-in-up" [style.animation-delay]="(i * 50) + 'ms'">
+              <tr class="animate-fade-in-up" [style.animation-delay]="i * 50 + 'ms'">
                 <td class="row-number">{{ i + 1 }}</td>
                 @for (col of columns(); track col.key) {
                   <td [style.text-align]="col.align || 'left'">
@@ -66,7 +63,7 @@ export interface TableColumn {
       </table>
     </div>
   `,
-  styleUrl: './data-table.component.scss'
+  styleUrl: './data-table.component.scss',
 })
 export class DataTableComponent {
   /** Column definitions */
